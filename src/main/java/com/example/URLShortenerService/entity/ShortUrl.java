@@ -10,7 +10,8 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "short_urls", uniqueConstraints = {
-    @UniqueConstraint(columnNames = "shortCode")
+    @UniqueConstraint(name = "uk_short_urls_short_code", columnNames = "shortCode"),
+    @UniqueConstraint(name = "uk_short_urls_original_url", columnNames = "originalUrl")
 })
 @Getter
 @Setter

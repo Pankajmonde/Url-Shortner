@@ -110,6 +110,23 @@ src/main/java/com/example/URLShortenerService/
 
 ---
 
+## Tests
+
+```bash
+./gradlew test
+```
+
+| Suite | What it covers |
+|---|---|
+| `ShortCodeGeneratorTest` | Base62 alphabet, code length, uniqueness across 5,000 draws |
+| `UrlShortenerServiceTest` | Idempotency, collision retry, concurrent-insert recovery (Mockito) |
+| `UrlFlowIntegrationTest` | Full HTTP flow: shorten → redirect, validation errors, 404 |
+| `ConcurrentCreationTest` | 8 threads submitting the same URL → exactly one row |
+
+Tests run against in-memory H2 (`@ActiveProfiles("test")`), so **no database is required** to run them.
+
+---
+
 ## Deployment (Render)
 
 1. Push to GitHub

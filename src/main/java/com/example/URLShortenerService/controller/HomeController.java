@@ -11,6 +11,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.server.ResponseStatusException;
@@ -39,7 +40,7 @@ public class HomeController {
      * Processes the form submission and creates a short URL.
      */
     @PostMapping("/shorten")
-    public String shortenUrl(@Valid ShortenUrlRequest request, 
+    public String shortenUrl(@Valid @ModelAttribute("request") ShortenUrlRequest request,
                             BindingResult bindingResult,
                             Model model,
                             HttpServletRequest httpRequest) {
